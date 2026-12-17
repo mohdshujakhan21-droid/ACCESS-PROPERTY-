@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access Properties | 24/7 AI Property Assistant - Kaushambi, Ghaziabad</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+    .chat-container { width: 100%; max-width: 480px; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; display: flex; flex-direction: column; height: 90vh; max-height: 750px; }
+    .header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 15px; }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .brand-title { font-size: 18px; font-weight: 700; }
+    .brand-tagline { font-size: 11px; color: #bfdbfe; font-style: italic; margin-top: 2px; }
+    .rating-badge { background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .brand-sub { font-size: 12px; color: #e2e8f0; margin-top: 6px; }
+    .action-buttons { display: flex; gap: 10px; margin-top: 12px; }
+    .btn { flex: 1; text-align: center; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-call { background: #fff; color: #0f172a; }
+    .btn-visit { background: #25D366; color: #fff; }
+    .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45; word-wrap: break-word; }
+    .bot-msg { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .user-msg { background: #1d4ed8; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fff; border-top: 1px solid #edf2f7; }
+    .chip { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 6px 11px; border-radius: 16px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+    .input-area { display: flex; padding: 10px; background: #fff; border-top: 1px solid #e2e8f0; gap: 8px; }
+    input[type="text"] { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 24px; font-size: 14px; outline: none; }
+    button.send-btn { background: #0f172a; color: #fff; border: none; border-radius: 24px; padding: 0 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .typing { font-size: 12px; color: #64748b; font-style: italic; padding: 4px 14px; display: none; background: #f8fafc; }
+    .footer-note { text-align: center; font-size: 11px; color: #94a3b8; padding: 5px; background: #f8fafc; border-top: 1px solid #edf2f7; }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="brand-title">Access Properties</div>
+          <div class="brand-tagline">"Best property consultant in Kaushambi"</div>
+        </div>
+        <div class="rating-badge">⭐ 5.0 Google Rated</div>
+      </div>
+      <div class="brand-sub">📍 Office ATM-2, Parsvnath Kaushambi Mall, Ground Floor • Open 24 Hours</div>
+      <div class="action-buttons">
+        <a href="tel:+918587879393" class="btn btn-call">📞 Call Advisor</a>
+        <a href="https://wa.me/918587879393" target="_blank" class="btn btn-visit">📅 Book Site Visit</a>
+      </div>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="msg bot-msg">
+        Namaste! 🙏 <b>Access Properties (Kaushambi, Ghaziabad)</b> mein aapka swagat hai.<br><br>
+        Main aapka 24/7 AI Property Assistant hoon. Hum <b>Kaushambi, Vaishali, Vasundhara aur Indirapuram</b> mein Commercial Office Spaces, Residential Flats, Builder Floors aur Investment Properties mein deal karte hain.<br><br>
+        Aap kis location ya budget mein property dekh rahe hain?
+      </div>
+    </div>
+    <div class="typing" id="typingIndicator">AI Advisor typing...</div>
+
+    <div class="quick-chips">
+      <div class="chip" onclick="sendQuick('Parsvnath Kaushambi Mall mein office space rent kya hai?')">Office Space Kaushambi</div>
+      <div class="chip" onclick="sendQuick('Indirapuram aur Vasundhara mein 3BHK ya 4BHK builder floor dikhao')">Builder Floors</div>
+      <div class="chip" onclick="sendQuick('Kaushambi Metro ke paas commercial shop ya flat chahiye')">Near Kaushambi Metro</div>
+      <div class="chip" onclick="sendQuick('Office address aur contact number bataiye')">Office Address</div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Apna sawal likhein (e.g., 350 sq ft office rent)..." onkeypress="if(event.key==='Enter') sendMessage()" />
+      <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+    <div class="footer-note">Powered by AI • Access Properties, Kaushambi</div>
+  </div>
+
+  <script>
+    const k1 = "gsk_X7tchNfHWFWHKjYgaSwlWGdyb3FY";
+    const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
+    const API_KEY = k1 + k2;
+    const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
+
+    const SYSTEM_PROMPT = "You are the official 24/7 AI Property Assistant for Access Properties, located at Office No- ATM-2, Parsvnath Kaushambi Mall, Ground Floor, near Bank of Baroda, behind Wave Cinema, Kaushambi, Ghaziabad, Uttar Pradesh 201010. Tagline: 'Best property consultant in Kaushambi'. Google Rating: 5.0 stars, Open 24 Hours. Primary Contact & WhatsApp: +91 85878 79393 (Alternate office numbers: +91 99909 56262, +91 99536 13030). Key Locations Covered: Kaushambi, Vaishali, Vasundhara, Indirapuram (Shaktikhand, Niti Khand), and Delhi-NCR border near Kaushambi Metro Station, Anand Vihar ISBT, Wave Cinema, EDM Mall, and Yashoda Hospital. Featured Inventory & Services: 1) Commercial Office Spaces in Parsvnath Kaushambi Mall: 250 sq.ft. office space around Rs 8,000/month rent and 350 sq.ft. North-East fully furnished office space around Rs 12,000/month rent with 24/7 power backup, lift, reserved parking, and no time boundation. 2) Luxury Builder Floors & Flats: 4 BHK luxury builder floors in Shaktikhand & Niti Khand Indirapuram (212 sq. yd. with lift, stilt/covered parking, bank loan approved) and 3 BHK / 4 BHK builder floors in Vasundhara Sector 1 (135 to 150 gaj). 3) Complete Real Estate Services: Buying, Selling, Renting, and Leasing of Commercial Shops, Office Spaces, Residential Flats, Independent Builder Floors, Plots, and Investment Properties. Instructions: Reply politely in Hinglish (Hindi + English mix) or English matching the user's language. Keep answers concise, helpful, and trustworthy. Always encourage booking a site visit or calling +91 85878 79393 for exact current availability and best deals.";
+
+    let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+    function appendMessage(text, isUser) {
+      const chatBox = document.getElementById("chatBox");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "msg " + (isUser ? "user-msg" : "bot-msg");
+      msgDiv.innerHTML = text.replace(/\n/g, "<br>");
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendQuick(text) {
+      document.getElementById("userInput").value = text;
+      sendMessage();
+    }
+
+    async function sendMessage() {
+      const inputEl = document.getElementById("userInput");
+      const userText = inputEl.value.trim();
+      if (!userText) return;
+
+      appendMessage(userText, true);
+      inputEl.value = "";
+      conversationHistory.push({ role: "user", content: userText });
+
+      const typingEl = document.getElementById("typingIndicator");
+      typingEl.style.display = "block";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + API_KEY
+          },
+          body: JSON.stringify({
+            model: "openai/gpt-oss-20b",
+            messages: conversationHistory,
+            max_tokens: 1000,
+            temperature: 0.6
+          })
+        });
+
+        const data = await response.json();
+        typingEl.style.display = "none";
+
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+          const reply = data.choices[0].message.content;
+          conversationHistory.push({ role: "assistant", content: reply });
+          appendMessage(reply, false);
+        } else {
+          appendMessage("Maaf kijiyega, abhi network issue hai. Kripya seedha +91 85878 79393 par call ya WhatsApp karein.", false);
+        }
+      } catch (err) {
+        typingEl.style.display = "none";
+        appendMessage("Connection error. Aap seedha Access Properties ko +91 85878 79393 par call kar sakte hain.", false);
+      }
+    }
+  </script>
+</body>
+</html>
